@@ -56,10 +56,10 @@ En este documento recogemos las tareas que hemos ido realizando durante el proye
 - [x] Corregir las direcciones de origen de los usuarios de MySQL.
 - [x] Revisar y fusionar la Pull Request #13.
 
-## 7. Mejoras pendientes
+## 7. Mejoras completadas tras la revisión
 
-- [ ] Documentar la creación del usuario de copias de seguridad y sus permisos en MySQL.
-- [ ] Actualizar las decisiones definitivas en el análisis de requisitos.
-- [ ] Revisar el orden de las tareas en el diagrama de Gantt.
-- [ ] Incorporar la recuperación de HAProxy al plan de recuperación.
+- [x] Documentar la creación del usuario de copias de seguridad y sus permisos en MySQL.
+- [x] Actualizar las decisiones definitivas en el análisis de requisitos.
+- [x] Revisar el orden de las tareas en el diagrama de Gantt.
+- [x] Incorporar la recuperación de HAProxy al plan de recuperación.
 - [x] Añadir el enlace a `tareas.md` en el `README.md`.
