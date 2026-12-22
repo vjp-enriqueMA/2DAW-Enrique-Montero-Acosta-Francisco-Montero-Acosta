@@ -28,3 +28,13 @@
 - Se resolvió el conflicto mediante `git pull --rebase origin main`, resolución manual, `git rebase --continue` y `git push --force-with-lease`.
 - Se revisaron y fusionaron las Pull Requests correspondientes.
 - Se sincronizaron los dos equipos con la rama `main`.
+
+## Sesión 4 – Incorporación de HAProxy
+
+- Se creó el Issue #9 para incorporar HAProxy como balanceador de carga.
+- Se actualizó el diseño de la infraestructura y el diagrama de red.
+- Se incorporó el diagrama de Gantt a la planificación del proyecto.
+- Se documentaron la instalación y configuración de HAProxy.
+- Se añadieron las tareas de mantenimiento y supervisión del balanceador.
+- Se crearon y revisaron las Pull Requests de los dos integrantes.
+- Se integraron los cambios en la rama main mediante Pull Requests.
