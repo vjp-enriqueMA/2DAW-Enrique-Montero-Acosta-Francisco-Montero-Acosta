@@ -16,6 +16,7 @@ La infraestructura estará formada por los siguientes componentes:
 - **Acceso remoto:** se habilitará SSH para administrar los servidores.
 - **Monitorización:** se utilizará Netdata para supervisar el estado de los servidores.
 - **Copias de seguridad:** se utilizarán mysqldump y rsync para realizar y almacenar copias de seguridad.
+- **Balanceador de carga:** se utilizará HAProxy para recibir las peticiones web y dirigirlas hacia el servidor Apache.
 
 ## 3. Diagrama de red
 
@@ -24,20 +25,24 @@ El siguiente diagrama representa la comunicación entre los diferentes elementos
 ```mermaid
 graph TD
     usuarios[Usuarios] --> internet[Internet]
-    internet -->|HTTP/HTTPS| firewall_web[UFW del servidor web]
+    internet --> firewall_haproxy[UFW del servidor HAProxy]
+    firewall_haproxy --> haproxy[HAProxy]
+    haproxy --> firewall_web[UFW del servidor web]
     firewall_web --> apache[Apache]
     apache --> php[PHP]
 
-    php -->|Conexión a MySQL| firewall_bd[UFW del servidor de bases de datos]
+    php --> firewall_bd[UFW del servidor de bases de datos]
     firewall_bd --> mysql[Servidor MySQL]
 
     mysql --> bd_web[Base de datos web]
     mysql --> bd_interna[Base de datos de gestión interna]
 
-    administrador[Administrador] -->|SSH| firewall_web
+    administrador[Administrador] -->|SSH| haproxy
+    administrador -->|SSH| firewall_web
     administrador -->|SSH| firewall_bd
 
-    firewall_web --> monitorizacion[Monitorización]
+    haproxy --> monitorizacion[Monitorización]
+    firewall_web --> monitorizacion
     firewall_bd --> monitorizacion
 
     mysql --> copias[Copias de seguridad]
@@ -56,6 +61,7 @@ graph TD
 | Firewall | UFW | Controlar el tráfico de red. |
 | Monitorización | Netdata | Supervisar el funcionamiento del sistema. |
 | Copias de seguridad | mysqldump y rsync | Realizar y almacenar copias de seguridad. |
+| Balanceador de carga | HAProxy | Recibir las peticiones web y dirigirlas al servidor Apache. |
 
 Las versiones indicadas representan la planificación inicial del proyecto y podrán actualizarse durante su desarrollo.
 
@@ -84,7 +90,17 @@ La infraestructura contará con Netdata para supervisar el estado de los servido
 
 También se establecerá una estrategia de copias de seguridad mediante mysqldump y rsync, incluyendo una política de rotación para gestionar las copias almacenadas.
 
-## 8. Consideraciones finales
+## 8. Incorporación de HAProxy
+
+Se incorporará HAProxy como punto de entrada de las peticiones web, situándolo delante del servidor Apache.
+
+El balanceador utilizará un frontend para recibir las conexiones HTTP y un backend para dirigirlas hacia las instancias Apache disponibles.
+
+Se utilizará el algoritmo Round Robin para distribuir las peticiones entre los servidores disponibles y se realizarán comprobaciones para detectar posibles fallos.
+
+La configuración permitirá ampliar la infraestructura incorporando nuevas instancias Apache al backend cuando sea necesario.
+
+## 9. Consideraciones finales
 
 El diseño propuesto permitirá organizar los componentes necesarios para proporcionar a la empresa una infraestructura web basada en LAMP.
 
