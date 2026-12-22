@@ -48,7 +48,8 @@ graph TD
 | Componente | Tecnología | Función |
 |---|---|---|
 | Sistema operativo | Ubuntu Server 22.04 | Gestionar los servidores. |
-| Servidor web | Apache 2.4.57 | Recibir y atender las peticiones web. |
+| Servidor web | Apache 2.4.59 | Recibir y atender las peticiones web. |
+| Certbot | 2.9 | Automatización de certificados SSL/TLS. |
 | Lenguaje de programación | PHP | Ejecutar la aplicación web. |
 | Gestor de bases de datos | MySQL 8.0 | Almacenar y gestionar la información. |
 | Acceso remoto | SSH | Administrar los servidores de forma remota. |
