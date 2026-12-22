@@ -15,8 +15,8 @@ El proyecto se organizará en las siguientes fases:
 1. Análisis de los requisitos y planificación inicial.
 2. Diseño de la arquitectura de la infraestructura.
 3. Preparación de los servidores Ubuntu.
-4. Instalación y configuración de Apache, PHP y MySQL.
-5. Configuración de SSH y del firewall UFW.
+4. Configuración de SSH y del firewall UFW.
+5. Instalación y configuración de Apache, PHP y MySQL.
 6. Configuración de la monitorización y las copias de seguridad.
 7. Instalación y configuración de HAProxy.
 8. Comprobación del funcionamiento y revisión de la documentación.
@@ -37,8 +37,8 @@ gantt
 
     section Preparación e instalación
     Preparación de servidores Ubuntu :b1, after a2, 2d
-    Instalación de Apache, PHP y MySQL :b2, after b1, 4d
-    Configuración de SSH y UFW :b3, after b2, 2d
+    Configuración de SSH y UFW :b2, after b1, 2d
+    Instalación de Apache, PHP y MySQL :b3, after b2, 4d
 
     section Servicios adicionales
     Monitorización y copias de seguridad :c1, after b3, 3d
