@@ -42,16 +42,57 @@ Se realizarán copias independientes de las dos bases de datos de la empresa:
 
 Para realizar estas copias se utilizará mysqldump.
 
-### 4.1. Configuración de las credenciales
+### 4.1. Creación del usuario y permisos para las copias
+
+Para realizar las copias de seguridad se creará un usuario específico en MySQL denominado `usuario_backup`.
+
+Como las copias se ejecutarán desde el propio servidor de bases de datos, el usuario permitirá conexiones locales.
+
+Se accederá a MySQL:
+
+```bash
+sudo mysql
+```
+
+Se creará el usuario:
+
+```sql
+CREATE USER 'usuario_backup'@'localhost'
+IDENTIFIED BY 'CONTRASEÑA_SEGURA';
+```
+
+Se concederán los permisos necesarios para realizar las copias de las dos bases de datos:
+
+```sql
+GRANT SELECT, SHOW VIEW, TRIGGER, LOCK TABLES
+ON basedatos_web.*
+TO 'usuario_backup'@'localhost';
+
+GRANT SELECT, SHOW VIEW, TRIGGER, LOCK TABLES
+ON basedatos_interna.*
+TO 'usuario_backup'@'localhost';
+```
+
+Estos permisos permitirán consultar las tablas, las vistas y los disparadores, además de bloquear las tablas durante la realización de las copias.
+
+Para comprobar los permisos concedidos:
+
+```sql
+SHOW GRANTS FOR 'usuario_backup'@'localhost';
+```
+
+El usuario tendrá únicamente los permisos necesarios sobre las dos bases de datos, sin disponer de privilegios administrativos.
+
+### 4.2. Configuración de las credenciales
 
 Para evitar introducir la contraseña manualmente en cada ejecución, se utilizará un archivo de configuración protegido.
 
 Se creará el archivo `/root/.my.cnf` con el siguiente contenido:
 
 ```ini
-[client]
+[mysqldump]
 user=usuario_backup
-password=CONTRASEÑA
+password=CONTRASEÑA_SEGURA
 host=localhost
 ```
 
@@ -64,27 +105,31 @@ sudo chmod 600 /root/.my.cnf
 
 El archivo contendrá las credenciales de un usuario de MySQL dedicado a realizar las copias de seguridad.
 
-### 4.2. Copia de la base de datos web
+### 4.3. Copia de la base de datos web
 
 Se utilizará el siguiente comando:
 
 ```bash
 FECHA=$(date +%F)
 
-mysqldump --defaults-extra-file=/root/.my.cnf --databases basedatos_web > "/var/backups/mysql/copia_web_${FECHA}.sql"
+mysqldump --defaults-extra-file=/root/.my.cnf --no-tablespaces --databases basedatos_web > "/var/backups/mysql/copia_web_${FECHA}.sql"
 ```
 
-### 4.3. Copia de la base de datos de gestión interna
+### 4.4. Copia de la base de datos de gestión interna
 
 Se utilizará el siguiente comando:
 
 ```bash
-mysqldump --defaults-extra-file=/root/.my.cnf --databases basedatos_interna > "/var/backups/mysql/copia_interna_${FECHA}.sql"
+mysqldump --defaults-extra-file=/root/.my.cnf --no-tablespaces --databases basedatos_interna > "/var/backups/mysql/copia_interna_${FECHA}.sql"
 ```
 
 El parámetro `--defaults-extra-file` permite utilizar el archivo de configuración donde se encuentran las credenciales.
 
 La opción `--databases` permite incluir la información necesaria para identificar la base de datos durante su posterior restauración.
+
+La opción `--no-tablespaces` evita incluir instrucciones para crear espacios de tablas en la copia. De esta forma, no es necesario conceder el privilegio global `PROCESS` al usuario de copias de seguridad.
+
+Se mantiene el permiso `LOCK TABLES`, necesario porque los comandos no utilizan la opción `--single-transaction`.
 
 De esta manera, se evita introducir la contraseña directamente en los comandos o en las tareas programadas.
 
@@ -142,10 +187,10 @@ RUTA_REMOTA="/ruta/copias"
 mkdir -p "$DESTINO_LOCAL"
 
 # Copia de la base de datos web
-mysqldump --defaults-extra-file=/root/.my.cnf --databases basedatos_web > "$DESTINO_LOCAL/copia_web_${FECHA}.sql"
+mysqldump --defaults-extra-file=/root/.my.cnf --no-tablespaces --databases basedatos_web > "$DESTINO_LOCAL/copia_web_${FECHA}.sql"
 
 # Copia de la base de datos interna
-mysqldump --defaults-extra-file=/root/.my.cnf --databases basedatos_interna > "$DESTINO_LOCAL/copia_interna_${FECHA}.sql"
+mysqldump --defaults-extra-file=/root/.my.cnf --no-tablespaces --databases basedatos_interna > "$DESTINO_LOCAL/copia_interna_${FECHA}.sql"
 
 # Crear el directorio remoto
 ssh "$SERVIDOR_COPIAS" "mkdir -p '$RUTA_REMOTA'"
