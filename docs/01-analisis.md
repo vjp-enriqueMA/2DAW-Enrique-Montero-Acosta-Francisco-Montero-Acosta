@@ -61,12 +61,16 @@ El trabajo se centrará en documentar detalladamente los procedimientos necesari
 
 No se llevará a cabo la instalación real de la infraestructura, ya que el objetivo es planificar y documentar todo el proceso.
 
-## 7. Decisiones pendientes
+## 7. Decisiones técnicas adoptadas
 
-Durante las siguientes fases del proyecto se concretarán algunas decisiones técnicas que todavía no están determinadas:
+Durante el desarrollo del proyecto se han concretado las siguientes decisiones técnicas para la infraestructura:
 
-- Distribución Linux que se utilizará como referencia.
-- Elección entre MySQL y MariaDB.
-- Herramienta de monitorización: Netdata o script personalizado.
-- Configuración de las copias de seguridad y su política de rotación.
-- Configuración de red y componentes de la infraestructura.
+- **Sistema operativo:** se utilizará Ubuntu Server 22.04 como referencia para los servidores.
+- **Servidor web:** se utilizará Apache 2.4.60 junto con PHP para alojar y ejecutar la aplicación web.
+- **Certificados SSL/TLS:** se contempla utilizar Certbot 2.9 para gestionar los certificados.
+- **Bases de datos:** se utilizará MySQL 8.0, con dos bases de datos independientes: una para la web y otra para la gestión interna.
+- **Acceso remoto y seguridad:** se utilizarán SSH y UFW para administrar y proteger los servidores.
+- **Monitorización:** se utilizará Netdata para supervisar el estado de la infraestructura.
+- **Copias de seguridad:** se utilizarán mysqldump, rsync, SSH y Cron. Se ha definido un usuario específico, denominado `usuario_backup`, con permisos limitados a las dos bases de datos.
+- **Rotación de copias:** se propone una copia diaria a las 2:00 y una conservación inicial de 7 días, pendiente de validación según las necesidades de la empresa.
+- **Balanceo de carga:** se incorporará HAProxy como punto de entrada de las peticiones web, utilizando un frontend HTTP y un backend Apache con el algoritmo Round Robin y comprobaciones de disponibilidad.
