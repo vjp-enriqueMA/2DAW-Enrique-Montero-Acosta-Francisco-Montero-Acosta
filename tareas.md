@@ -62,4 +62,4 @@ En este documento recogemos las tareas que hemos ido realizando durante el proye
 - [ ] Actualizar las decisiones definitivas en el análisis de requisitos.
 - [ ] Revisar el orden de las tareas en el diagrama de Gantt.
 - [ ] Incorporar la recuperación de HAProxy al plan de recuperación.
-- [ ] Añadir el enlace a `tareas.md` en el `README.md`.
+- [x] Añadir el enlace a `tareas.md` en el `README.md`.
