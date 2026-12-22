@@ -18,6 +18,7 @@ El proyecto se desarrolla mediante Markdown, Git y GitHub, trabajando de forma c
 - [Análisis de requisitos](docs/01-analisis.md)
 - [Diseño de la infraestructura y HAProxy](docs/02-diseno.md)
 - [Planificación](docs/03-planificacion.md)
+- [Seguimiento de tareas](tareas.md)
 - [Servidor web, PHP y HAProxy](docs/04-instalacion/servidor-web.md)
 - [Base de datos](docs/04-instalacion/base-de-datos.md)
 - [SSH y firewall](docs/04-instalacion/ssh-firewall.md)
