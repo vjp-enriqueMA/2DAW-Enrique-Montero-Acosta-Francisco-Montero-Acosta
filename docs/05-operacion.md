@@ -130,6 +130,58 @@ Cuando se detecte una incidencia se seguirá el siguiente procedimiento:
 
 Las incidencias importantes deberán quedar documentadas para facilitar su resolución en el futuro.
 
-## 9. Conclusión
+## 9. Mantenimiento del balanceador HAProxy
+
+La infraestructura contará con HAProxy para gestionar las peticiones web y dirigirlas hacia los servidores Apache disponibles.
+
+Para garantizar su correcto funcionamiento se realizarán las siguientes tareas de mantenimiento.
+
+### 9.1. Comprobaciones diarias
+
+Se comprobará que el servicio HAProxy está funcionando correctamente:
+
+```bash
+sudo systemctl status haproxy
+```
+
+También se revisará que el balanceador responde a las peticiones web:
+
+```bash
+curl -I http://localhost
+```
+
+### 9.2. Revisión de registros
+
+Para detectar posibles errores se consultarán los registros del servicio:
+
+```bash
+sudo journalctl -u haproxy -n 50
+```
+
+Se comprobarán posibles problemas de conexión entre HAProxy y los servidores Apache.
+
+### 9.3. Actualización y configuración
+
+Antes de aplicar cambios en la configuración se comprobará que no existen errores:
+
+```bash
+sudo haproxy -c -f /etc/haproxy/haproxy.cfg
+```
+
+Después de realizar modificaciones se podrá recargar el servicio:
+
+```bash
+sudo systemctl reload haproxy
+```
+
+También se mantendrá HAProxy actualizado mediante las tareas habituales de actualización del sistema.
+
+### 9.4. Comprobaciones de disponibilidad
+
+Se revisará periódicamente que los servidores Apache configurados en el backend están disponibles.
+
+Si alguno deja de responder, se investigará la incidencia y se comprobará su estado antes de incorporarlo de nuevo al servicio.
+
+## 10. Conclusión
 
 La aplicación de estas tareas de mantenimiento permitirá conservar la infraestructura en buenas condiciones, mejorar su seguridad y reducir el riesgo de interrupciones en los servicios.

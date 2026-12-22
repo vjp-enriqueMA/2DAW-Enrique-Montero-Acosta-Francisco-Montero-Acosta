@@ -183,7 +183,107 @@ Para consultar los últimos errores:
 sudo tail -n 50 /var/log/apache2/error.log
 ```
 
-## 10. Conclusión
+## 10. Instalación y configuración de HAProxy
+
+HAProxy se incorporará como balanceador de carga delante del servidor Apache.
+
+Se instalará en un servidor independiente basado en Ubuntu Server 22.04.
+
+### 10.1. Instalación
+
+En primer lugar se actualizará la información de los paquetes:
+
+```bash
+sudo apt update
+```
+
+A continuación, se instalará HAProxy:
+
+```bash
+sudo apt install haproxy
+```
+
+Se habilitará el servicio para que se inicie automáticamente:
+
+```bash
+sudo systemctl enable --now haproxy
+```
+
+Para comprobar su funcionamiento:
+
+```bash
+sudo systemctl status haproxy
+```
+
+### 10.2. Configuración del balanceador
+
+El archivo principal de configuración de HAProxy será:
+
+```text
+/etc/haproxy/haproxy.cfg
+```
+
+Se editará este archivo para configurar el frontend y el backend del balanceador.
+
+Se utilizará la siguiente configuración como ejemplo, añadiendo las secciones al archivo sin duplicar otras que ya existan:
+
+```haproxy
+frontend web_frontend
+    bind *:80
+    mode http
+    default_backend apache_servers
+
+backend apache_servers
+    mode http
+    balance roundrobin
+    server apache1 <IP_PRIVADA_APACHE>:80 check
+```
+
+Se sustituirá `<IP_PRIVADA_APACHE>` por la dirección IP privada del servidor Apache.
+
+El frontend recibirá las peticiones HTTP a través del puerto 80 y las enviará al backend correspondiente.
+
+El backend utilizará Round Robin para distribuir las peticiones entre los servidores configurados.
+
+El parámetro `check` permitirá comprobar la disponibilidad del servidor Apache.
+
+La configuración inicial contempla una instancia Apache. Para repartir realmente la carga entre varios servidores será necesario incorporar más instancias al backend.
+
+### 10.3. Comprobación de la configuración
+
+Antes de reiniciar el servicio se comprobará que la configuración no contiene errores:
+
+```bash
+sudo haproxy -c -f /etc/haproxy/haproxy.cfg
+```
+
+Si la comprobación es correcta, se reiniciará HAProxy:
+
+```bash
+sudo systemctl restart haproxy
+```
+
+Para comprobar que el servicio está funcionando:
+
+```bash
+sudo systemctl status haproxy
+```
+
+También se podrá comprobar que responde a las peticiones HTTP:
+
+```bash
+curl -I http://localhost
+```
+
+### 10.4. Seguridad y comunicación
+
+El servidor HAProxy será el punto de entrada de las peticiones web.
+
+Se permitirá el tráfico HTTP desde los usuarios hacia HAProxy y se controlarán las conexiones entre el balanceador y el servidor Apache mediante la red privada.
+
+Se deberán mantener protegidos los accesos administrativos y limitar los puertos abiertos a los necesarios.
+
+## 11. Conclusión
 
 Apache y PHP proporcionarán el servicio necesario para alojar y ejecutar la página web de la empresa.
 
