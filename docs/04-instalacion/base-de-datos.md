@@ -103,10 +103,10 @@ De esta forma, cada aplicación dispondrá únicamente de los permisos necesario
 Se crearán los siguientes usuarios:
 
 ```sql
-CREATE USER 'usuario_web'@'<IP_SERVIDOR_WEB>'
+CREATE USER 'usuario_web'@'<IP_PRIVADA_APACHE>'
 IDENTIFIED BY 'CONTRASEÑA_SEGURA';
 
-CREATE USER 'usuario_interno'@'<IP_SERVIDOR_INTERNO>'
+CREATE USER 'usuario_interno'@'<IP_PRIVADA_APACHE>'
 IDENTIFIED BY 'CONTRASEÑA_SEGURA';
 ```
 
@@ -117,11 +117,11 @@ Se concederán permisos sobre cada base de datos:
 ```sql
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON basedatos_web.*
-TO 'usuario_web'@'<IP_SERVIDOR_WEB>';
+TO 'usuario_web'@'<IP_PRIVADA_APACHE>';
 
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON basedatos_interna.*
-TO 'usuario_interno'@'<IP_SERVIDOR_INTERNO>';
+TO 'usuario_interno'@'<IP_PRIVADA_APACHE>';
 ```
 
 Los usuarios tendrán permisos únicamente sobre la base de datos que necesiten utilizar.
@@ -173,9 +173,9 @@ SHOW DATABASES;
 Para comprobar los permisos de los usuarios se podrán consultar sus privilegios:
 
 ```sql
-SHOW GRANTS FOR 'usuario_web'@'<IP_SERVIDOR_WEB>';
+SHOW GRANTS FOR 'usuario_web'@'<IP_PRIVADA_APACHE>';
 
-SHOW GRANTS FOR 'usuario_interno'@'<IP_SERVIDOR_INTERNO>';
+SHOW GRANTS FOR 'usuario_interno'@'<IP_PRIVADA_APACHE>';
 ```
 
 También se podrá realizar una prueba de conexión desde el servidor autorizado:
