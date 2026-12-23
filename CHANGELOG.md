@@ -38,3 +38,32 @@
 - Se añadieron las tareas de mantenimiento y supervisión del balanceador.
 - Se crearon y revisaron las Pull Requests de los dos integrantes.
 - Se integraron los cambios en la rama main mediante Pull Requests.
+
+## Mejoras posteriores a las sesiones
+
+- Hemos completado la documentación de SSH y mejorado las reglas de UFW.
+- Hemos añadido la configuración del usuario de copias de seguridad y sus permisos en MySQL.
+- Hemos actualizado las decisiones del análisis de requisitos.
+- Hemos corregido el orden de las tareas y sus dependencias en el diagrama de Gantt.
+- Hemos añadido HAProxy al plan de recuperación.
+- Hemos completado el seguimiento de tareas y añadido el enlace en el README.
+
+## Revisiones adicionales
+
+### PR #20 - Mejora del diagrama de red
+
+- Hemos mejorado el diagrama de red indicando los protocolos y puertos utilizados.
+- Durante la revisión, hicimos comentarios sobre líneas concretas utilizando el botón "+" de GitHub y solicitamos cambios.
+- Añadimos los puertos 80/TCP para HTTP, 3306/TCP para MySQL y 22/TCP para SSH.
+- También añadimos un ejemplo para comprobar el estado del firewall UFW.
+- Después de realizar las correcciones, volvimos a revisar los cambios, los aprobamos y fusionamos la PR.
+
+### PR #21 - Mejora de la monitorización con Netdata
+
+- Hemos mejorado el apartado de comprobaciones de Netdata.
+- Durante la revisión, solicitamos cambios mediante comentarios sobre líneas concretas utilizando el botón "+" de GitHub.
+- Aclaramos que el acceso a Netdata desde el navegador se realiza desde un equipo de la oficina.
+- También explicamos que el comando curl con localhost se ejecuta directamente en el servidor.
+- Después de realizar las correcciones, volvimos a revisar los cambios, los aprobamos y fusionamos la PR.
+
+En estas dos revisiones intercambiamos los papeles de autor y revisor, realizando el mismo proceso de revisión y corrección en ambas Pull Requests.
