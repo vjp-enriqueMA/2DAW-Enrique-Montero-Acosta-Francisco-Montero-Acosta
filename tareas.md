@@ -63,3 +63,21 @@ En este documento recogemos las tareas que hemos ido realizando durante el proye
 - [x] Revisar el orden de las tareas en el diagrama de Gantt.
 - [x] Incorporar la recuperación de HAProxy al plan de recuperación.
 - [x] Añadir el enlace a `tareas.md` en el `README.md`.
+
+## 8. Revisiones complementarias de feedback
+
+- [x] Crear la Pull Request #20 para mejorar el diagrama de red (Francisco).
+- [x] Revisar la PR #20 mediante comentarios sobre líneas concretas utilizando el botón "+" (Enrique).
+- [x] Solicitar cambios en la PR #20.
+- [x] Incorporar los puertos 80/TCP, 3306/TCP y 22/TCP y añadir la comprobación de UFW.
+- [x] Registrar las correcciones mediante un segundo commit.
+- [x] Aprobar y fusionar la PR #20.
+
+- [x] Crear la Pull Request #21 para mejorar las comprobaciones de Netdata (Enrique).
+- [x] Revisar la PR #21 mediante comentarios sobre líneas concretas utilizando el botón "+" (Francisco).
+- [x] Solicitar cambios en la PR #21.
+- [x] Diferenciar el acceso desde un equipo de la oficina y la comprobación local desde el servidor.
+- [x] Registrar las correcciones mediante un segundo commit.
+- [x] Aprobar y fusionar la PR #21.
+
+- [x] Intercambiar los roles de autor y revisor en ambas revisiones.

@@ -64,3 +64,25 @@ En general, estamos satisfechos con el trabajo realizado porque hemos conseguido
 Durante el proyecto hemos aprendido a crear ramas, realizar commits, abrir Pull Requests, revisar los cambios del compañero y resolver conflictos utilizando merge y rebase.
 
 También nos hemos dado cuenta de que la comunicación y la organización son importantes cuando trabajamos varias personas en un mismo proyecto.
+
+## 6. Revisiones adicionales mediante Pull Requests
+
+Después de completar las cuatro sesiones, hemos realizado dos revisiones más para mejorar algunos documentos del proyecto.
+
+**Primera revisión: diagrama de red (PR #20)**
+
+En esta Pull Request mejoramos el diagrama de red añadiendo los puertos utilizados por los diferentes servicios. Durante la revisión, uno de nosotros solicitó cambios mediante comentarios sobre líneas concretas utilizando el botón "+" de GitHub.
+
+Después añadimos los puertos 80/TCP para HTTP, 3306/TCP para MySQL y 22/TCP para SSH. También incorporamos un ejemplo para comprobar el estado del firewall UFW.
+
+Una vez realizadas las correcciones, volvimos a revisar los cambios, los aprobamos y fusionamos la Pull Request.
+
+**Segunda revisión: monitorización con Netdata (PR #21)**
+
+En esta ocasión mejoramos la documentación de las comprobaciones de Netdata. Durante la revisión se solicitaron cambios mediante comentarios sobre líneas concretas utilizando el botón "+".
+
+Aclaramos que el acceso a la interfaz web se realiza desde un equipo de la oficina y que el comando `curl` con `localhost` se ejecuta directamente en el servidor.
+
+Después de realizar las correcciones, volvimos a revisar los cambios, los aprobamos y fusionamos la Pull Request.
+
+En estas dos revisiones intercambiamos los papeles de autor y revisor. Así hemos podido practicar el proceso completo de revisión, solicitud de cambios, corrección y aprobación utilizando GitHub.
