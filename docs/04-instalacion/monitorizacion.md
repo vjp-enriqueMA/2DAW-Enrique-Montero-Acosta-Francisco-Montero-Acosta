@@ -90,17 +90,21 @@ Se utilizará el siguiente comando para consultar el estado del servicio:
 sudo systemctl status netdata
 ```
 
-### 6.2. Comprobar el acceso
+### 6.2. Comprobar la interfaz web
 
-Se comprobará que la interfaz web está disponible desde un navegador utilizando la dirección IP del servidor y el puerto 19999.
+Se comprobará que la interfaz web está disponible desde un navegador de un equipo de la oficina conectado a la red de administración, utilizando la dirección IP del servidor y el puerto 19999.
 
-También se podrá comprobar la respuesta del agente mediante:
+### 6.3. Comprobar la respuesta del agente
+
+Para comprobar la respuesta del agente se utilizará el siguiente comando:
 
 ```bash
 curl http://localhost:19999/api/v1/info
 ```
 
-### 6.3. Comprobar las métricas
+Esta comprobación se ejecutará directamente en el servidor donde está instalado Netdata. La dirección localhost hace referencia al propio servidor, no al ordenador desde el que se accede mediante el navegador.
+
+### 6.4. Comprobar las métricas
 
 Se revisará que Netdata recoge correctamente información sobre:
 
