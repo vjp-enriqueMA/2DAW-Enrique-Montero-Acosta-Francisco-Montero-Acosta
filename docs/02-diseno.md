@@ -20,26 +20,26 @@ La infraestructura estará formada por los siguientes componentes:
 
 ## 3. Diagrama de red
 
-El siguiente diagrama representa la comunicación entre los diferentes elementos de la infraestructura.
+El siguiente diagrama representa la comunicación entre los diferentes elementos de la infraestructura, indicando los protocolos y puertos utilizados.
 
 ```mermaid
 graph TD
     usuarios[Usuarios] --> internet[Internet]
-    internet -->|HTTP| firewall_haproxy[UFW del servidor HAProxy]
+    internet -->|HTTP (80/TCP)| firewall_haproxy[UFW del servidor HAProxy]
     firewall_haproxy --> haproxy[HAProxy]
-    haproxy -->|HTTP| firewall_web[UFW del servidor web]
+    haproxy -->|HTTP (80/TCP)| firewall_web[UFW del servidor web]
     firewall_web --> apache[Apache]
     apache --> php[PHP]
 
-    php -->|MySQL| firewall_bd[UFW del servidor de bases de datos]
+    php -->|MySQL (3306/TCP)| firewall_bd[UFW del servidor de bases de datos]
     firewall_bd --> mysql[Servidor MySQL]
 
     mysql --> bd_web[Base de datos web]
     mysql --> bd_interna[Base de datos de gestión interna]
 
-    administrador[Administrador] -->|SSH| haproxy
-    administrador -->|SSH| firewall_web
-    administrador -->|SSH| firewall_bd
+    administrador[Administrador] -->|SSH (22/TCP)| haproxy
+    administrador -->|SSH (22/TCP)| firewall_web
+    administrador -->|SSH (22/TCP)| firewall_bd
 
     haproxy --> monitorizacion[Monitorización]
     firewall_web --> monitorizacion
@@ -83,6 +83,16 @@ Para proteger la infraestructura se tendrán en cuenta las siguientes medidas:
 - Restringir el acceso a las bases de datos.
 - Mantener actualizados los componentes del sistema.
 - Realizar copias de seguridad periódicas.
+
+### Comprobación del firewall
+
+Para consultar el estado de UFW y las reglas configuradas en el servidor se utilizará el siguiente comando:
+
+```bash
+sudo ufw status verbose
+```
+
+Este comando permite comprobar si el firewall está activo y consultar las reglas de entrada y salida configuradas.
 
 ## 7. Monitorización y copias de seguridad
 
