@@ -25,13 +25,13 @@ El siguiente diagrama representa la comunicación entre los diferentes elementos
 ```mermaid
 graph TD
     usuarios[Usuarios] --> internet[Internet]
-    internet --> firewall_haproxy[UFW del servidor HAProxy]
+    internet -->|HTTP| firewall_haproxy[UFW del servidor HAProxy]
     firewall_haproxy --> haproxy[HAProxy]
-    haproxy --> firewall_web[UFW del servidor web]
+    haproxy -->|HTTP| firewall_web[UFW del servidor web]
     firewall_web --> apache[Apache]
     apache --> php[PHP]
 
-    php --> firewall_bd[UFW del servidor de bases de datos]
+    php -->|MySQL| firewall_bd[UFW del servidor de bases de datos]
     firewall_bd --> mysql[Servidor MySQL]
 
     mysql --> bd_web[Base de datos web]
