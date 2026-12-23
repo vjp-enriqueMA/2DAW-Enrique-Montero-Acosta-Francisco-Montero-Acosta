@@ -25,21 +25,21 @@ El siguiente diagrama representa la comunicación entre los diferentes elementos
 ```mermaid
 graph TD
     usuarios[Usuarios] --> internet[Internet]
-    internet -->|HTTP (80/TCP)| firewall_haproxy[UFW del servidor HAProxy]
+    internet -->|"HTTP (80/TCP)"| firewall_haproxy[UFW del servidor HAProxy]
     firewall_haproxy --> haproxy[HAProxy]
-    haproxy -->|HTTP (80/TCP)| firewall_web[UFW del servidor web]
+    haproxy -->|"HTTP (80/TCP)"| firewall_web[UFW del servidor web]
     firewall_web --> apache[Apache]
     apache --> php[PHP]
 
-    php -->|MySQL (3306/TCP)| firewall_bd[UFW del servidor de bases de datos]
+    php -->|"MySQL (3306/TCP)"| firewall_bd[UFW del servidor de bases de datos]
     firewall_bd --> mysql[Servidor MySQL]
 
     mysql --> bd_web[Base de datos web]
     mysql --> bd_interna[Base de datos de gestión interna]
 
-    administrador[Administrador] -->|SSH (22/TCP)| haproxy
-    administrador -->|SSH (22/TCP)| firewall_web
-    administrador -->|SSH (22/TCP)| firewall_bd
+    administrador[Administrador] -->|"SSH (22/TCP)"| haproxy
+    administrador -->|"SSH (22/TCP)"| firewall_web
+    administrador -->|"SSH (22/TCP)"| firewall_bd
 
     haproxy --> monitorizacion[Monitorización]
     firewall_web --> monitorizacion
